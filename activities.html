@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a2447">
+  <title>Activities – JobPrivacy</title>
+  <meta name="description" content="Interactive quiz, resume privacy checklist, recruiter chat simulator, and resume scanner for job applicants.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/activities.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2l11 4v8c0 7-4.6 12.3-11 15C9.6 26.3 5 21 5 14V6z" fill="#f2a900"/><path d="M10.5 16.2l3.7 3.7 7.3-8" fill="none" stroke="#0a2447" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bt">Job<span>Privacy</span></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="learn.html">Learn</a></li>
+          <li><a href="activities.html" aria-current="page">Activities</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-hero">
+      <div class="container">
+        <div class="ph-icon" aria-hidden="true">🎮</div>
+        <div>
+          <div class="crumbs"><a href="index.html">Home</a> / Activities</div>
+          <h1>Activities</h1>
+          <p>Practice spotting fake offers and protecting your resume. Everything runs in your browser. Nothing you enter is sent anywhere.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div data-tabs>
+        <div class="tabs" role="tablist" aria-label="Activities">
+          <button class="tab-btn" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="true" type="button">✅ Fake or Real? Quiz</button>
+          <button class="tab-btn" role="tab" id="tab-checklist" aria-controls="panel-checklist" aria-selected="false" tabindex="-1" type="button">📝 Resume Checklist</button>
+          <button class="tab-btn" role="tab" id="tab-simulator" aria-controls="panel-simulator" aria-selected="false" tabindex="-1" type="button">💬 Chat Simulator</button>
+          <button class="tab-btn" role="tab" id="tab-scanner" aria-controls="panel-scanner" aria-selected="false" tabindex="-1" type="button">🔎 Resume Scanner</button>
+        </div>
+
+        <!-- QUIZ -->
+        <div class="tab-panel card" role="tabpanel" id="panel-quiz" aria-labelledby="tab-quiz">
+          <h2>Fake or Real Job Post?</h2>
+          <p class="lead">Read each message and decide whether it is safe to continue or a red flag. Some are legitimate, so read carefully.</p>
+          <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress"><div id="quiz-bar"></div></div>
+          <p id="quiz-count" aria-live="polite"></p>
+          <div id="quiz-area"></div>
+        </div>
+
+        <!-- CHECKLIST -->
+        <div class="tab-panel card" role="tabpanel" id="panel-checklist" aria-labelledby="tab-checklist" hidden>
+          <h2>Resume and Application Privacy Checklist</h2>
+          <p class="lead">Tick each item you have done before sending an application. Your ticks are not saved.</p>
+          <div class="progress" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="check-progress"><div id="check-bar"></div></div>
+          <p id="check-summary" aria-live="polite"></p>
+          <ul class="check-list" id="check-list"></ul>
+          <button class="btn ghost" type="button" id="check-reset">Reset checklist</button>
+        </div>
+
+        <!-- SIMULATOR -->
+        <div class="tab-panel card" role="tabpanel" id="panel-simulator" aria-labelledby="tab-simulator" hidden>
+          <h2>Recruiter Chat Simulator</h2>
+          <p class="lead">You posted your resume on a job site and a recruiter messages you. Choose how to reply. The scenario is fictional.</p>
+          <div class="chat" id="sim-chat" aria-live="polite" aria-label="Chat conversation"></div>
+          <div id="sim-feedback"></div>
+          <div class="choices stack" id="sim-choices"></div>
+          <div id="sim-end"></div>
+        </div>
+
+        <!-- SCANNER -->
+        <div class="tab-panel card" role="tabpanel" id="panel-scanner" aria-labelledby="tab-scanner" hidden>
+          <h2>Resume Privacy Scanner</h2>
+          <p class="lead">Paste resume text to see which details might be risky to share. The scan happens on your device only. Please use sample text or a copy with real ID numbers removed.</p>
+          <div class="callout warn"><p><strong>Do not paste real ID numbers, passwords, or bank details.</strong> Use the sample button to see how it works.</p></div>
+          <form id="scan-form" novalidate>
+            <label for="scan-input">Resume text</label>
+            <textarea id="scan-input" maxlength="5000" aria-describedby="scan-help scan-error" spellcheck="false" autocomplete="off"></textarea>
+            <p class="field-help" id="scan-help"><span id="scan-count">0</span> / 5000 characters</p>
+            <p class="field-error" id="scan-error" role="alert"></p>
+            <button class="btn solid" type="submit">Scan resume</button>
+            <button class="btn ghost" type="button" id="scan-sample">Load sample text</button>
+            <button class="btn ghost" type="button" id="scan-clear">Clear</button>
+          </form>
+          <div id="scan-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container cols">
+      <div>
+        <span class="footer-brand"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2l11 4v8c0 7-4.6 12.3-11 15C9.6 26.3 5 21 5 14V6z" fill="#f2a900"/><path d="M10.5 16.2l3.7 3.7 7.3-8" fill="none" stroke="#0a2447" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg> JobPrivacy</span>
+        <p>Job applicant data protection awareness for Filipino job seekers. A student educational project for "Data Privacy for Social Good."</p>
+      </div>
+    </div>
+    <div class="container legal"><p>&copy; <span id="year">2026</span> JobPrivacy student project. Not a government website and not legal advice. For official guidance, contact the agencies listed on the Resources page.</p></div>
+  </footer>
+</body>
+</html>
